@@ -382,7 +382,7 @@ container-nesting:
                   on some hosts; the build container has working network). The build worker is
                   the sandboxed one and denies unshare(CLONE_NEWUSER), which every
                   containers-storage driver needs, so this step only lands the bytes — the
-                  runtime step below materialises them into the user store.
+                  nested-podman-run check below runs the layout directly.
               command: |
                 mkdir -p /usr/share/charly/nesting-smoke && skopeo copy docker://quay.io/libpod/alpine:latest dir:/usr/share/charly/nesting-smoke
             - check: the build-fetched OCI layout is baked into the image
@@ -390,25 +390,13 @@ container-nesting:
               file:
                 file: /usr/share/charly/nesting-smoke/manifest.json
                 exists: true
-            - run: |
-                skopeo copy dir:/usr/share/charly/nesting-smoke containers-storage:quay.io/libpod/alpine:latest
-              description: >-
-                  materialise the build-fetched alpine layout into the user's containers-storage
-                  so the nested-podman-run check needs no network. Runs at deploy time, where the
-                  container's own user namespace is available — the build worker denies
-                  unshare(CLONE_NEWUSER), so this cannot happen at build time.
-              run_as: "${USER}"
-              context:
-                - runtime
-              command: |
-                skopeo copy dir:/usr/share/charly/nesting-smoke containers-storage:quay.io/libpod/alpine:latest
-            - check: command=podman run --rm --pull=never quay.io/libpod/alpine:latest /bin/true
+            - check: a fresh nested rootless container runs from the build-baked OCI layout (no network, no prior state)
               id: nested-podman-run
               timeout: 60s
               context:
                 - runtime
               command:
-                command: podman run --rm --pull=never quay.io/libpod/alpine:latest /bin/true
+                command: podman run --rm dir:/usr/share/charly/nesting-smoke /bin/true
                 in_container: true
 
 container-nesting-skill:
