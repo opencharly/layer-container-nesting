@@ -5,13 +5,14 @@ podman/buildah/skopeo inside a rootless outer container, with zero added
 capabilities. The candy lives in `charly.yml` at the repo root: the per-distro
 package arms, the `security:` block (`unmask=/proc/*`, devices), the two env
 contracts, the subuid/config `plan:` steps, the `check:` assertions, and the
-embedded `skill:` entity projected into the marketplace corpus as
-`/charly-distros:container-nesting`.
+`skill:` entity whose body (`.agents/skills/container-nesting/SKILL.md`) is
+projected into the marketplace corpus as `/charly-distros:container-nesting`.
 
 Canonical files:
 
 - `charly.yml` — the `container-nesting:` candy entity and the
-  `container-nesting-skill:` skill entity.
+  `container-nesting-skill:` skill entity (its routing metadata only).
+- `.agents/skills/container-nesting/SKILL.md` — the skill body.
 - `CHANGELOG/` — per-CalVer release history; read it before changing baked
   checks.
 - `.github/workflows/tag-on-merge.yml` — CalVer tag + `CHANGELOG/` on merge.
@@ -41,8 +42,10 @@ Canonical files:
 
 ## Modify this repo
 
-- Edit the `container-nesting:` candy entity AND the `container-nesting-skill:`
-  skill entity in `charly.yml` together. The skill is the projected usage source,
+- Edit the `container-nesting:` candy entity AND the skill body
+  (`.agents/skills/container-nesting/SKILL.md`) together; the
+  `container-nesting-skill:` entity in `charly.yml` carries only its routing
+  metadata. The skill is the projected usage source,
   so a package, distro-arm, or behaviour change not mirrored in the skill leaves
   the corpus stale.
 - Keep the security posture at the surgical minimum: `unmask=/proc/*` plus the
