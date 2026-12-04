@@ -72,8 +72,7 @@ podman run --rm quay.io/libpod/alpine:latest true
 - `charly.yml` — the `container-nesting:` candy entity: the package arms, the
   security block, the env contracts, the subuid/config `plan:` steps, the
   `check:` assertions, and the embedded `skill:` entity.
-- `CHANGELOG/` — per-CalVer release notes.
-- `.github/workflows/tag-on-merge.yml` — CalVer tag + `CHANGELOG/` on merge.
+- `.github/workflows/tag-on-merge.yml` — the CalVer tag at every merge commit.
 - `README.md` — this user overview.
 
 ## Related
