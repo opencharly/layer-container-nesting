@@ -111,9 +111,12 @@ container-nesting:
                       key: "https://pkgs.tailscale.com/stable/ubuntu/resolute.noarmor.gpg"
                       suite: resolute
                       components: main
-        volume:
-            - name: storage
-              path: /var/lib/containers/storage
+        mount:
+            storage:
+                path: /var/lib/containers/storage
+                # The nested podman's own store is exclusive to this instance and is never
+                # shared. `#MountPoint.lease` defaults to `shared`, so the lease is stated.
+                lease: exclusive
         security:
             # NO cap_add — rootless nested podman needs zero additive capabilities
             # when the mount_too_revealing kernel check is bypassed at the mount
