@@ -114,8 +114,8 @@ container-nesting:
         mount:
             storage:
                 path: /var/lib/containers/storage
-                # The nested podman's own store is exclusive to this instance (the old
-                # un-set volume sharing meant exclusive); it is never shared.
+                # The nested podman's own store is exclusive to this instance and is never
+                # shared. `#MountPoint.lease` defaults to `shared`, so the lease is stated.
                 lease: exclusive
         security:
             # NO cap_add — rootless nested podman needs zero additive capabilities
